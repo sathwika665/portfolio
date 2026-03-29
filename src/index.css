@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-light: #a855f7;
+  /* Electric Purple */
+  --color-primary-dark: #6b21a8;
+  /* Deep Purple */
+  --color-accent-blue: #0ea5e9;
+  /* Sky Blue */
+  --color-accent-purple: #8b5cf6;
+  /* Violet */
+  --color-accent-pink: #f43f5e;
+  /* Rose */
+  --color-accent-cyan: #22d3ee;
+  /* Bright Cyan */
+
+  --animate-gradient-x: gradient-x 15s ease infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes gradient-x {
+
+    0%,
+    100% {
+      background-size: 200% 200%;
+      background-position: left center;
+    }
+
+    50% {
+      background-size: 200% 200%;
+      background-position: right center;
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+}
+
+:root {
+  --primary: 94, 234, 212;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #020617;
+  color: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgba(168, 85, 247, 0.3);
+  color: #a855f7;
+}
+
+/* Glassmorphism Utilities */
+.glass {
+  @apply bg-white/5 backdrop-blur-lg border border-white/10;
+}
+
+.text-gradient {
+  @apply bg-gradient-to-r from-violet-500 via-rose-500 to-cyan-400 bg-clip-text text-transparent animate-gradient-x;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#a855f7, #f43f5e);
+  border-radius: 9999px;
+}
+
+.font-display {
+  font-family: 'Outfit', sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
